@@ -19,7 +19,7 @@ k9s:
 	stow k9s $(STOW_FLAGS)
 
 .PHONY: zprezto
-zplug:
+zprezto:
 	-[ ! -d ~/.zprezto ] && git clone --recursive https://github.com/sorin-ionescu/prezto.git ~/.zprezto
 
 .PHONY: starship
