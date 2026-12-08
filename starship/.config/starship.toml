@@ -5,14 +5,15 @@ $directory\
 $character"""
 
 right_format = """
+$jobs\
 $git_branch\
 $git_commit\
 $git_state\
-$python\
-$kubernetes"""
+$git_status\
+$python"""
 
 [directory]
-style = "blue"
+style = "green"
 fish_style_pwd_dir_length = 1
 truncation_length = 1
 
@@ -20,6 +21,9 @@ truncation_length = 1
 success_symbol = "[❯](red)[❯](yellow)[❯](green)"
 error_symbol = "[❯❯❯](red)"
 vimcmd_symbol = "[❮](green)[❮](yellow)[❮](red)"
+
+[jobs]
+style = "bold cyan"
 
 [git_branch]
 format = "[$branch]($style) "
@@ -33,6 +37,9 @@ style = "bold purple"
 format = '[\($hash$tag\)]($style) '
 style = "bold purple"
 
+[git_status]
+style = "bold purple"
+
 [python]
-format = "[$virtualenv]($style) "
+format = "([$virtualenv]($style) )"
 style = "bold yellow"
