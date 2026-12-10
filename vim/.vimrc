@@ -9,6 +9,7 @@ Plug 'rose-pine/vim'            " before lightline: both ship a 'rosepine' light
 Plug 'itchyny/lightline.vim'
 Plug 'neoclide/coc.nvim', {'branch': 'release'}
 Plug 'scrooloose/nerdtree'
+Plug 'towolf/vim-helm'
 Plug 'tpope/vim-commentary'
 Plug 'tpope/vim-fugitive'
 Plug 'tpope/vim-repeat'
@@ -174,8 +175,10 @@ augroup filetypes
 	au!
 	au FileType yaml autocmd BufWritePre <buffer> %s/\s\+$//e
 	au FileType yaml,markdown,gitcommit setlocal spell
-	au FileType proto,sh,vim,yaml,zsh setlocal ts=2 sts=2 sw=2 expandtab
+	au FileType helm,proto,sh,vim,yaml,zsh setlocal ts=2 sts=2 sw=2 expandtab
 	au FileType c,typescript setlocal ts=4 sts=4 sw=4 expandtab
+	" vim-helm sets ft=helm while the yaml setup is still running, which then resets these
+	au BufRead,BufNewFile * if &ft ==# 'helm' | setlocal syntax=helm | let &l:commentstring = '{{/* %s */}}' | endif
 augroup end
 
 " ---------- PLUGINS ----------
