@@ -3,10 +3,10 @@ call plug#begin('~/.vim/plugged')
 Plug 'christoomey/vim-sort-motion'
 Plug 'christoomey/vim-system-copy'
 Plug 'fatih/vim-go', { 'for': 'go', 'do': ':GoInstallBinaries'}
-Plug 'itchyny/lightline.vim'
 Plug 'junegunn/fzf'
 Plug 'junegunn/fzf.vim'
-Plug 'morhetz/gruvbox'
+Plug 'rose-pine/vim'            " before lightline: both ship a 'rosepine' lightline theme
+Plug 'itchyny/lightline.vim'
 Plug 'neoclide/coc.nvim', {'branch': 'release'}
 Plug 'scrooloose/nerdtree'
 Plug 'tpope/vim-commentary'
@@ -77,11 +77,10 @@ endif
 let &t_ut=''
 
 set background=dark
-let g:gruvbox_contrast_dark='hard'
-silent! colorscheme gruvbox
+silent! colorscheme rosepine
 
 " 'warning' marker
-highlight ColorColumn ctermbg=236 guibg=#3c3836
+" highlight ColorColumn ctermbg=236 guibg=#3c3836
 let &colorcolumn=100
 
 " https://apple.stackexchange.com/questions/173275/delete-key-doesnt-work-in-vim-on-iterm2
@@ -191,21 +190,6 @@ let g:fzf_preview_window = ''
 let g:fzf_commits_log_options = '--format="%C(yellow)%h %ad%Cred%d %Creset%s%Cblue [%aN]" --color=always --decorate --date=short'
 let g:fzf_buffers_jump = 1
 let g:fzf_layout = { 'down': '~20%' }
-" https://github.com/gruvbox-community/gruvbox/blob/ecba37e6b34410d27074247696a0c9fcc8558f7e/colors/gruvbox.vim#L897
-let g:fzf_colors = {
-\ 'fg':      ['fg', 'GruvboxFg1'],
-\ 'bg':      ['fg', 'GruvboxBg0'],
-\ 'hl':      ['fg', 'GruvboxYellow'],
-\ 'fg+':     ['fg', 'GruvboxFg1'],
-\ 'bg+':     ['fg', 'GruvboxBg1'],
-\ 'hl+':     ['fg', 'GruvboxYellow'],
-\ 'info':    ['fg', 'GruvboxBlue'],
-\ 'prompt':  ['fg', 'GruvboxFg4'],
-\ 'pointer': ['fg', 'GruvboxBlue'],
-\ 'marker':  ['fg', 'GruvboxOrange'],
-\ 'spinner': ['fg', 'GruvboxYellow'],
-\ 'header':  ['fg', 'GruvboxBg3']
-\ }
 
 " nerdtree
 map <silent> <C-n> :NERDTreeToggle<CR>
@@ -216,7 +200,7 @@ set laststatus=2
 set noshowmode
 
 let g:lightline = {
-  \ 'colorscheme': 'gruvbox',
+  \ 'colorscheme': 'rosepine',
   \ 'active': {
   \   'left': [[], ['paste', 'spell'], ['filename']],
   \   'right': [['lineinfo'], ['percent'], ['fileformat', 'fileencoding', 'filetype']]
@@ -281,37 +265,10 @@ let g:go_highlight_operators = 1
 let g:go_highlight_structs = 1
 let g:go_highlight_types = 1
 
-let g:go_fmt_options = {
-\ 'goimports': '-local gitlab.figo.systems',
-\ }
-
-" ultisnips
-let g:UltiSnipsExpandTrigger="<c-u>"
-
 " coc
-let g:coc_global_extensions = ["coc-python", "coc-json", "coc-yaml"]
+let g:coc_global_extensions = ["coc-pyright", "coc-json", "coc-yaml"]
 
 nmap <leader>rn <Plug>(coc-rename)
 nmap <leader>ge :CocList diagnostics<CR>
 nmap <silent> gd <Plug>(coc-definition)
 nmap <silent> gr <Plug>(coc-references)
-
-" python
-let g:python_breakpoint_cmd = "breakpoint()"
-
-fun! PythonBreakpoint(lnum)
-  let plnum = prevnonblank(a:lnum)
-  if &expandtab
-    let indents = repeat(' ', indent(plnum))
-  else
-    let indents = repeat("\t", plnum / &shiftwidth)
-  endif
-
-  call append(line('.')-1, indents.g:python_breakpoint_cmd)
-  normal k
-endfun
-
-augroup filetype_python
-  au!
-  nnoremap <leader>rb :call PythonBreakpoint(line('.'))<CR>
-augroup end

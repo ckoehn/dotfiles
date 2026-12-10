@@ -14,3 +14,22 @@ zprezto-update
 ```
 
 It fast-forwards `~/.zprezto` to the latest `master` and syncs its submodules. If it can't fast-forward, `cd ~/.zprezto` and run `git pull` to merge by hand. Restart open shells afterwards (`exec zsh`).
+
+### Vim
+Plugins are managed by [vim-plug](https://github.com/junegunn/vim-plug). To update them, including [coc.nvim](https://github.com/neoclide/coc.nvim), run this in Vim:
+
+```vim
+:PlugUpdate
+```
+
+coc manages its own extensions (`coc-pyright`, `coc-json`, `coc-yaml`), so `:PlugUpdate` doesn't cover them. Update them separately:
+
+```vim
+:CocUpdate
+```
+
+Restart Vim afterwards. If coc misbehaves after an update, check `:CocInfo` and `:CocOpenLog`.
+
+To update vim-plug itself, run `:PlugUpgrade` and commit the changed `vim/.vim/autoload/plug.vim`.
+
+Python linting and formatting use [ruff](https://docs.astral.sh/ruff/), which is installed via Homebrew: `brew upgrade ruff`.
