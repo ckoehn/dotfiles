@@ -14,10 +14,6 @@ vim:
 	stow vim $(STOW_FLAGS)
 	vim +PlugInstall +qall
 
-.PHONY: k9s
-k9s:
-	stow k9s $(STOW_FLAGS)
-
 .PHONY: zprezto
 zprezto:
 	-[ ! -d ~/.zprezto ] && git clone --recursive https://github.com/sorin-ionescu/prezto.git ~/.zprezto
