@@ -35,6 +35,6 @@ gpg:
 helix:
 	stow helix $(STOW_FLAGS)
 	# language servers
-	# https://github.com/helix-editor/helix/wiki/How-to-install-the-default-language-servers
+	# https://github.com/helix-editor/helix/wiki/Language-Server-Configurations
 	# gopls installed via brew
-	pipx install python-lsp-server[all]
+	# pipx install python-lsp-server[all]
