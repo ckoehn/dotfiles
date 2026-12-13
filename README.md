@@ -33,3 +33,12 @@ Restart Vim afterwards. If coc misbehaves after an update, check `:CocInfo` and 
 To update vim-plug itself, run `:PlugUpgrade` and commit the changed `vim/.vim/autoload/plug.vim`.
 
 Python linting and formatting use [ruff](https://docs.astral.sh/ruff/), which is installed via Homebrew: `brew upgrade ruff`.
+
+#### Go
+[vim-go](https://github.com/fatih/vim-go) installs its tools (`dlv`, `goimports`, `staticcheck`, …) into `$GOPATH/bin`. `:PlugUpdate` doesn't update them. vim-go is lazy-loaded, so open a `.go` file first, then run:
+
+```vim
+:GoUpdateBinaries
+```
+
+The exception is gopls, which is installed via Homebrew: `brew upgrade gopls`. `.vimrc` sets `g:go_search_bin_path_first = 0`, so vim-go picks tools from `$PATH` before `$GOPATH/bin`, and the Homebrew gopls wins even if `:GoUpdateBinaries` also installs a copy. To check which one is used, run `:echo go#path#CheckBinPath('gopls')` in a Go buffer.

@@ -77,11 +77,16 @@ endif
 " https://sw.kovidgoyal.net/kitty/faq.html#using-a-color-theme-with-a-background-color-does-not-work-well-in-vim
 let &t_ut=''
 
+" vim-go links function calls to Type; color them like functions instead
+aug colorscheme_overrides
+	au!
+	au ColorScheme * hi link goFunctionCall Function
+aug end
+
 set background=dark
 silent! colorscheme rosepine
 
 " 'warning' marker
-" highlight ColorColumn ctermbg=236 guibg=#3c3836
 let &colorcolumn=100
 
 " https://apple.stackexchange.com/questions/173275/delete-key-doesnt-work-in-vim-on-iterm2
@@ -261,12 +266,13 @@ aug end
 let g:go_highlight_build_constraints = 1
 let g:go_highlight_extra_types = 1
 let g:go_highlight_fields = 1
-let g:go_highlight_function_arguments = 1
+let g:go_highlight_function_calls = 1
+let g:go_highlight_function_parameters = 1
 let g:go_highlight_functions = 1
-let g:go_highlight_methods = 1
 let g:go_highlight_operators = 1
-let g:go_highlight_structs = 1
 let g:go_highlight_types = 1
+" Prefer tools from $PATH (e.g. brew's gopls) over $GOPATH/bin
+let g:go_search_bin_path_first = 0
 
 " coc
 let g:coc_global_extensions = ["coc-pyright", "coc-json", "coc-yaml"]
